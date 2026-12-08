@@ -1,0 +1,43 @@
+# Derleme çıktıları
+/target/
+*.class
+dependency-reduced-pom.xml
+
+# IDE ve editör dosyaları
+/.idea/
+/.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+nbproject/
+*.swp
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log ve geçici dosyalar
+*.log
+logs/
+*.tmp
+*.bak
+
+# Gizli bilgiler ve yerel yapılandırma (asla commit edilmemeli)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.yml
+application-local.properties
+
+# Araç tarafından üretilen klasörler
+/.github/modernize/
+
+# Yerel makineye özel Spring ayarları
+/config/

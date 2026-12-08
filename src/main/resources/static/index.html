@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050b16">
+    <meta name="color-scheme" content="dark">
+    <title>ShiftOps | Saha Operasyonları</title>
+    <meta name="description" content="ShiftOps: vardiya planlama, kontrol noktası takibi, devriye kayıtları ve olay yönetimi için saha operasyon paneli.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233ee0c6'/%3E%3Cstop offset='1' stop-color='%234d8dff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='800' text-anchor='middle' fill='%2304131a'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+</head>
+<body>
+<main class="shell">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="ShiftOps ana sayfa">
+            <span class="brand-mark">S</span>
+            <span class="brand-text">shift<span class="brand-light">ops</span><small>SAHA OPERASYONLARI</small></span>
+        </a>
+        <div class="topbar-right">
+            <div class="clock" role="timer" aria-label="Yerel saat">
+                <span id="clock-time" class="clock-time">--:--:--</span>
+                <small id="clock-date" class="clock-date"></small>
+            </div>
+            <div id="account" class="account" hidden>
+                <span id="account-avatar" class="avatar" aria-hidden="true">?</span>
+                <span class="account-meta">
+                    <span id="account-name" class="account-name"></span>
+                    <span id="account-role" class="role-badge"></span>
+                </span>
+                <button id="logout" class="button button-quiet" type="button">Çıkış</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="login-panel" class="login-layout">
+        <div class="intro">
+            <p class="eyebrow eyebrow-pill"><span class="live-dot"></span> OPERASYON MERKEZİ</p>
+            <h1>Sahanızın nabzı,<br><em>tek ekranda.</em></h1>
+            <p class="intro-copy">Vardiyaları planlayın, kontrol noktalarını izleyin ve saha olaylarını anında yönetin.</p>
+            <ul class="chip-row" aria-label="Özellikler">
+                <li class="chip"><span class="chip-dot"></span>Vardiya planlama</li>
+                <li class="chip"><span class="chip-dot"></span>Kontrol noktaları</li>
+                <li class="chip"><span class="chip-dot"></span>Devriye takibi</li>
+                <li class="chip"><span class="chip-dot"></span>Olay yönetimi</li>
+            </ul>
+            <div class="intro-foot"><span class="line"></span> GÜVENLİ · ROL TABANLI · GERÇEK ZAMANLI</div>
+        </div>
+
+        <div class="login-stage">
+            <div class="radar" aria-hidden="true">
+                <span class="orbit orbit-a"><i></i></span>
+                <span class="orbit orbit-b"><i></i></span>
+                <span class="radar-grid"></span>
+                <span class="radar-sweep"></span>
+                <span class="blip blip-a"></span>
+                <span class="blip blip-b"></span>
+                <span class="blip blip-c"></span>
+                <span class="blip blip-d"></span>
+            </div>
+            <span class="radar-tag tag-a" aria-hidden="true">SEKTÖR A-12</span>
+            <span class="radar-tag tag-b" aria-hidden="true">SİNYAL AKTİF</span>
+
+            <form id="login-form" class="panel login-card">
+                <div class="card-icon">↗</div>
+                <p class="eyebrow">HOŞ GELDİNİZ</p>
+                <h2>Oturum açın</h2>
+                <p class="muted">Operasyon panelinize erişmek için bilgilerinizi girin.</p>
+                <label for="username">Kullanıcı adı</label>
+                <input id="username" name="username" autocomplete="username" placeholder="Kullanıcı adınız" required>
+                <label for="password">Parola</label>
+                <div class="password-field">
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••" required>
+                    <button id="toggle-password" class="password-toggle" type="button" aria-label="Parolayı göster" aria-pressed="false">Göster</button>
+                </div>
+                <button class="button button-primary full-width" type="submit">Giriş yap <span>→</span></button>
+                <p id="login-message" class="form-message" role="alert"></p>
+                <p id="login-hint" class="login-hint" hidden>Yerel demo: <b>admin</b> / <b>Admin@123</b></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard" hidden>
+        <div class="welcome-row">
+            <div><p class="eyebrow">GENEL BAKIŞ <span class="live-dot"></span></p><h1>Operasyon paneli</h1></div>
+            <button id="refresh" class="button button-secondary" type="button"><span class="refresh-icon">↻</span> <span>Yenile</span></button>
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div class="stats-grid">
+            <article class="stat-card stat-blue"><span class="stat-icon blue">◷</span><span class="stat-label">TOPLAM VARDİYA</span><strong id="shift-count">—</strong><small id="shift-hint">Planlanan operasyonlar</small></article>
+            <article class="stat-card stat-green"><span class="stat-icon green">⌖</span><span class="stat-label">AKTİF NOKTA</span><strong id="checkpoint-count">—</strong><small id="checkpoint-hint">Kontrol noktası</small></article>
+            <article class="stat-card stat-amber"><span class="stat-icon amber">◉</span><span class="stat-label">DEVRİYE KAYDI</span><strong id="patrol-count">—</strong><small id="patrol-hint">Tamamlanan kontroller</small></article>
+            <article class="stat-card stat-alert"><span class="stat-icon red">!</span><span class="stat-label">AÇIK OLAY</span><strong id="incident-count">—</strong><small id="incident-hint">Takip gerektiren kayıtlar</small></article>
+        </div>
+
+        <div class="content-grid">
+            <section class="panel data-panel">
+                <div class="section-heading"><div><p class="eyebrow">PLANLAMA</p><h2>Vardiyalar</h2></div><span class="section-mark">01</span></div>
+                <div id="shifts-list" class="record-list"></div>
+                <form id="shift-form" class="inline-form role-manager" hidden>
+                    <p class="form-title">Vardiya ekle</p>
+                    <div class="form-grid">
+                        <label>Vardiya adı<input name="title" maxlength="120" required placeholder="Örn. Gündüz Operasyonu"></label>
+                        <label>Konum<input name="location" maxlength="160" required placeholder="Merkez Kampüs"></label>
+                        <label>Başlangıç<input name="startAt" type="datetime-local" required></label>
+                        <label>Bitiş<input name="endAt" type="datetime-local" required></label>
+                        <label class="span-two">Not<textarea name="notes" maxlength="500" rows="2" placeholder="İsteğe bağlı"></textarea></label>
+                    </div>
+                    <button class="button button-primary" type="submit">Vardiya oluştur</button>
+                </form>
+            </section>
+
+            <section class="panel data-panel">
+                <div class="section-heading"><div><p class="eyebrow">SAHA HARİTASI</p><h2>Kontrol noktaları</h2></div><span class="section-mark">02</span></div>
+                <div id="checkpoints-list" class="record-list"></div>
+                <form id="checkpoint-form" class="inline-form role-manager" hidden>
+                    <p class="form-title">Kontrol noktası ekle</p>
+                    <label>Nokta adı<input name="name" maxlength="120" required placeholder="Örn. C Kapısı"></label>
+                    <label>Konum açıklaması<input name="locationDescription" maxlength="240" required placeholder="Bina ve kat bilgisi"></label>
+                    <button class="button button-primary" type="submit">Nokta oluştur</button>
+                </form>
+            </section>
+
+            <section class="panel data-panel">
+                <div class="section-heading"><div><p class="eyebrow">SAHA HAREKETİ</p><h2>Devriye kayıtları</h2></div><span class="section-mark">03</span></div>
+                <div id="patrols-list" class="record-list"></div>
+                <form id="patrol-form" class="inline-form">
+                    <p class="form-title">Devriye kaydı ekle</p>
+                    <label>Kontrol noktası<select name="checkpointId" required></select></label>
+                    <label>Kontrol zamanı<input name="visitedAt" type="datetime-local" required></label>
+                    <label>Not<textarea name="note" maxlength="500" rows="2" placeholder="Kontrol notu"></textarea></label>
+                    <button class="button button-primary" type="submit">Kaydı gönder</button>
+                </form>
+            </section>
+
+            <section class="panel data-panel">
+                <div class="section-heading"><div><p class="eyebrow">BİLDİRİMLER</p><h2>Olay kayıtları</h2></div><span class="section-mark">04</span></div>
+                <div id="incident-filters" class="filter-row" role="group" aria-label="Olay durumu filtresi">
+                    <button class="filter-chip is-active" type="button" data-filter="ALL" aria-pressed="true">Tümü <b id="filter-count-ALL">0</b></button>
+                    <button class="filter-chip" type="button" data-filter="OPEN" aria-pressed="false">Açık <b id="filter-count-OPEN">0</b></button>
+                    <button class="filter-chip" type="button" data-filter="IN_PROGRESS" aria-pressed="false">İşlemde <b id="filter-count-IN_PROGRESS">0</b></button>
+                    <button class="filter-chip" type="button" data-filter="RESOLVED" aria-pressed="false">Çözüldü <b id="filter-count-RESOLVED">0</b></button>
+                </div>
+                <div id="incidents-list" class="record-list"></div>
+                <form id="incident-form" class="inline-form">
+                    <p class="form-title">Olay bildir</p>
+                    <label>Başlık<input name="title" maxlength="160" required placeholder="Kısa olay özeti"></label>
+                    <div class="form-grid">
+                        <label>Kategori<select name="category"><option value="SECURITY_BREACH">Güvenlik ihlali</option><option value="EQUIPMENT_FAILURE">Ekipman arızası</option><option value="DELAY">Gecikme</option><option value="OTHER">Diğer</option></select></label>
+                        <label>Öncelik<select name="priority"><option value="LOW">Düşük</option><option value="MEDIUM" selected>Orta</option><option value="HIGH">Yüksek</option><option value="CRITICAL">Kritik</option></select></label>
+                    </div>
+                    <label>Konum<input name="location" maxlength="200" required placeholder="Olayın gerçekleştiği yer"></label>
+                    <label>Açıklama<textarea name="description" maxlength="4000" rows="3" required placeholder="Olayı kısaca açıklayın"></textarea></label>
+                    <button class="button button-primary" type="submit">Olayı bildir</button>
+                </form>
+            </section>
+        </div>
+        <footer class="footer">SHIFTOPS <span>·</span> SAHA OPERASYON YÖNETİMİ</footer>
+    </section>
+</main>
+</body>
+</html>
